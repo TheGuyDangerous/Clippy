@@ -178,7 +178,7 @@ class _ChatPageState extends State<ChatPage> {
                                 message['text'],
                                 style: Theme.of(context)
                                     .textTheme
-                                    .bodyText1
+                                    .bodyLarge
                                     ?.copyWith(
                                       fontSize: adjustedFontSize.sp,
                                     ),

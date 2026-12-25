@@ -1,30 +1,47 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:cdcfucker/main.dart';
+import 'package:cdcfuckerrr/firebase_options.dart';
+import 'package:cdcfuckerrr/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  testWidgets('ValueListenableBuilder2 rebuilds when either value changes',
+      (WidgetTester tester) async {
+    final first = ValueNotifier('a');
+    final second = ValueNotifier(1);
+    await tester.pumpWidget(MaterialApp(
+      home: ValueListenableBuilder2<String, int>(
+        first: first,
+        second: second,
+        builder: (context, a, b, child) => Text('$a$b'),
+      ),
+    ));
+    expect(find.text('a1'), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    first.value = 'b';
     await tester.pump();
+    expect(find.text('b1'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    second.value = 2;
+    await tester.pump();
+    expect(find.text('b2'), findsOneWidget);
+  });
+
+  test('Firebase options are read from .env', () {
+    dotenv.testLoad(fileInput: '''
+FIREBASE_API_KEY=key
+FIREBASE_APP_ID=app
+FIREBASE_MESSAGING_SENDER_ID=sender
+FIREBASE_PROJECT_ID=project
+FIREBASE_AUTH_DOMAIN=example.com
+FIREBASE_DATABASE_URL=https://example.com
+FIREBASE_STORAGE_BUCKET=bucket
+''');
+
+    final options = DefaultFirebaseOptions.web;
+    expect(options.apiKey, 'key');
+    expect(options.projectId, 'project');
+    expect(options.databaseURL, 'https://example.com');
   });
 }
