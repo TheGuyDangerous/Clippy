@@ -30,8 +30,6 @@ jobs:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
-    # The app bundles .env as an asset, so every job that builds it needs one.
-    # Pull requests from forks have no secrets and get placeholders instead.
     - &create_env
       name: Create .env file
       env:
@@ -63,8 +61,6 @@ jobs:
     - *flutter
     - *create_env
     - run: flutter pub get
-    # Maven Central sometimes answers 429 to GitHub's runners; what was already
-    # downloaded is kept, so a later attempt gets through.
     - name: Build APKs
       run: |
         for wait in 60 120 0; do

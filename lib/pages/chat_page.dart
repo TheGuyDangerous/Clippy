@@ -50,7 +50,7 @@ class _ChatPageState extends State<ChatPage> {
 
   Future<void> _logout() async {
     await _auth.signOut();
-    Navigator.pushReplacementNamed(context, '/login'); // Navigate to login page
+    Navigator.pushReplacementNamed(context, '/login');
   }
 
   Future<void> _deleteMessages() async {
@@ -193,7 +193,7 @@ class _ChatPageState extends State<ChatPage> {
                               },
                             ),
                           ),
-                          Divider(), // Add a slim horizontal line after each message
+                          Divider(),
                         ],
                       );
                     },
@@ -209,8 +209,7 @@ class _ChatPageState extends State<ChatPage> {
                   Expanded(
                     child: Container(
                       constraints: BoxConstraints(
-                        maxHeight:
-                            150.h, // Set a maximum height for the input field
+                        maxHeight: 150.h,
                       ),
                       child: TextField(
                         controller: _messageController,
