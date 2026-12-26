@@ -5,20 +5,17 @@ document.addEventListener('DOMContentLoaded', function() {
   const openSidePanelButton = document.getElementById('openSidePanel');
   const darkModeToggle = document.getElementById('darkModeToggle');
 
-  // Load initial state
   chrome.storage.local.get(['enabled', 'darkMode'], function(result) {
     console.log('Initial state loaded:', result);
     toggleSwitch.checked = result.enabled || false;
     statusText.textContent = result.enabled ? 'Enabled' : 'Disabled';
     
-    // Set initial dark mode state
     if (result.darkMode) {
       document.body.classList.add('dark-mode');
       darkModeToggle.checked = true;
     }
   });
 
-  // Toggle switch listener
   toggleSwitch.addEventListener('change', function() {
     const newState = toggleSwitch.checked;
     chrome.storage.local.set({enabled: newState}, function() {
@@ -29,7 +26,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Locate button listener
   locateButton.addEventListener('click', function() {
     console.log('Locate button clicked');
     chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
@@ -37,10 +33,9 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('Response from content script:', response);
       });
     });
-    window.close(); // Close the popup after clicking
+    window.close();
   });
 
-  // Open Side Panel button listener
   openSidePanelButton.addEventListener('click', function() {
     console.log('Open Side Panel button clicked');
     chrome.runtime.sendMessage({action: "openSidePanel"}, function(response) {
@@ -49,12 +44,11 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Runtime error:', chrome.runtime.lastError);
       } else if (response && response.success) {
         console.log('Side panel opened successfully');
-        window.close(); // Close the popup after successful opening
+        window.close();
       }
     });
   });
 
-  // Dark mode toggle listener
   darkModeToggle.addEventListener('change', function() {
     document.body.classList.toggle('dark-mode');
     chrome.storage.local.set({darkMode: darkModeToggle.checked});

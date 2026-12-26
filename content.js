@@ -49,7 +49,6 @@ document.addEventListener('click', function (e) {
     const copiedText = element.innerText;
     copyToClipboard(copiedText);
     
-    // Send the copied text to the background script
     chrome.runtime.sendMessage({ action: 'elementSelected', content: copiedText });
   }
 });
@@ -117,7 +116,6 @@ function copyToClipboard(text) {
 
 console.log('Content script loaded');
 
-// Keyboard shortcut listener for Ctrl+Shift+X
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey && e.shiftKey && (e.key === 'X' || e.key === 'x')) {
     console.log('Ctrl+Shift+X pressed in content script');

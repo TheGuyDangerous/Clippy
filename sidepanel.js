@@ -128,22 +128,12 @@ function setupChatFunctionality(user) {
 
   const chatRef = firebase.database().ref('chats/' + user.uid);
 
-  // Modify this listener to handle both database updates and background script messages
   chatRef.on('child_added', (snapshot) => {
     const message = snapshot.val();
     const messageElement = createMessageElement(message.text, message.sender);
     chatMessages.appendChild(messageElement);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   });
-
-  // Remove this listener as we'll handle all updates through the Firebase listener
-  // chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  //   if (request.action === 'updateChat') {
-  //     const messageElement = createMessageElement(request.content, user.email);
-  //     chatMessages.appendChild(messageElement);
-  //     chatMessages.scrollTop = chatMessages.scrollHeight;
-  //   }
-  // });
 
   chatForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -189,7 +179,6 @@ function setupChatFunctionality(user) {
     console.error('Paste button not found');
   }
 
-  // Add this listener to handle messages from the background script
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === 'updateChat') {
       const messageElement = createMessageElement(request.content, user.email);
@@ -199,7 +188,6 @@ function setupChatFunctionality(user) {
   });
 }
 
-// Add this helper function to create message elements
 function createMessageElement(text, sender) {
   const messageElement = document.createElement('div');
   messageElement.classList.add('message-container');

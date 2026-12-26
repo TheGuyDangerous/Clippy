@@ -51,7 +51,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }
       );
     });
-    return true; // Indicates that the response is sent asynchronously
+    return true;
   } else if (request.action === 'elementSelected') {
     firebase.auth().onAuthStateChanged((user) => {
       if (user) {
@@ -62,8 +62,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           timestamp: firebase.database.ServerValue.TIMESTAMP,
         }).then(() => {
           console.log('Content added to database');
-          // Remove this line as it's no longer needed
-          // chrome.runtime.sendMessage({ action: 'updateChat', content: request.content });
         }).catch((error) => {
           console.error('Error adding content to database:', error);
         });
@@ -72,7 +70,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       }
     });
   }
-  return true; // Indicates that the response is sent asynchronously for all cases
+  return true;
 });
 
 function openSidePanel() {
@@ -91,19 +89,16 @@ function openSidePanel() {
 
 console.log('Background script loaded');
 
-// Add this to check if commands are registered
 chrome.commands.getAll((commands) => {
   console.log('Registered commands:', commands);
 });
 
-// Add this to check if sidePanel API is available
 console.log('Is sidePanel available:', !!chrome.sidePanel);
 console.log(
   'Is sidePanel.open available:',
   !!(chrome.sidePanel && chrome.sidePanel.open)
 );
 
-// Add these imports at the top of the file
 importScripts('firebase-app.js');
 importScripts('firebase-auth.js');
 importScripts('firebase-database.js');
